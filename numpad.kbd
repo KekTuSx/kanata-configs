@@ -1,0 +1,116 @@
+(defcfg
+  process-unmapped-keys no
+)
+
+(defsrc
+  NumLock  
+  Numpad7  Numpad8  Numpad9
+  Numpad4  Numpad5  Numpad6   NumpadSubtract
+  Numpad1  Numpad2  Numpad3   NumpadAdd
+  Numpad0           NumpadDecimal
+)
+
+;; Full Layout
+;; NumLock  NumpadDivide  NumpadMultiply  Backspace
+;; Numpad7  Numpad8       Numpad9         NumpadSubtract
+;; Numpad4  Numpad5       Numpad6         NumpadAdd
+;; Numpad1  Numpad2       Numpad3         NumpadEnter
+;; Numpad0                NumpadDecimal   
+
+(defvar
+  tap-timeout 300
+  tt $tap-timeout
+)
+
+;; Output chords are used
+;; XX is no-op
+(defalias
+  dot   (tap-dance $tt
+          (
+            C-A-F12                   ;; XX
+            C-A-S-F12                 ;; Disconnect Discord
+          ) 
+        )
+  zero  (tap-dance $tt
+          (
+            C-A-F11                   ;; Mute Discord
+            C-A-S-F11                 ;; Deafen Discord
+          ) 
+        )
+  one   (tap-dance $tt
+          (
+            C-A-F1                   ;; Load RTSS Overlay 1
+            C-A-S-F1                 ;; Load RTSS Overlay 2
+          ) 
+        )
+  two   (tap-dance $tt
+          (
+            C-A-F2                    ;; Toggle RTTS Overlay
+            C-A-S-F2                  ;; xx
+            ;; (macro C-A-Escape)        ;; Task Manager
+          ) 
+        )
+  three (tap-dance $tt
+          (
+            C-A-F3                    ;; Toggle Lossless Scaling
+            C-A-S-F3                  ;; XX
+          )
+        )
+  four  (tap-dance $tt
+          (
+            C-A-F4                    ;; Toggle Shadowplay recording
+            C-A-S-F4                  ;; XX
+          )
+        )
+  five  (tap-dance $tt
+          (
+            C-A-F5                    ;; Save Instant Replay
+            C-A-S-F5                  ;; Toggle Instant Replay
+          )
+        )
+  six   (tap-dance $tt
+          (
+            (macro C-A-F6 F12)        ;; Screenshot NVIDIA and Steam
+            C-A-S-F6                  ;; XX
+          )
+        ) 
+  seven (tap-dance $tt
+          (
+            C-A-F7                    ;; Open Steam overlay
+            C-A-S-F7                  ;; Open NVIDIA overlay
+          )
+        )
+  eight (tap-dance $tt
+          (
+            C-A-F8                    ;; XX
+            C-A-S-F8                  ;; XX
+          )
+        )
+  nine  (tap-dance $tt
+          (
+            C-A-F9                    ;; XX
+            C-A-S-F9                  ;; XX
+          )
+        )
+
+  lm ( multi (layer-switch macros) NumLock )
+  ln ( multi (layer-switch numbers) NumLock )
+  zoomout C-NumpadSubtract
+  zoomin C-NumpadAdd
+)
+
+(deflayer macros
+  @ln
+  @seven  @eight  @nine
+  @four   @five   @six   @zoomout
+  @one    @two    @three @zoomin
+  @zero           @dot
+)
+
+(deflayer numbers ;; Anki
+  @lm
+  _  _  _
+  _  _  _  @zoomout
+  _  _  _  @zoomin
+  _     _
+)

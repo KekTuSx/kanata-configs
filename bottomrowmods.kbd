@@ -1,0 +1,27 @@
+;; defsrc is still necessary
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  z x c v n m , .
+)
+(defvar
+  tap-time 220 ;; double press and hold -> repeat original key
+  hold-time 200 ;; after this elapses -> modifier
+)
+
+(defalias
+  z (tap-hold $tap-time $hold-time z lmet)
+  x (tap-hold $tap-time $hold-time x lalt)
+  c (tap-hold $tap-time $hold-time c lctl)
+  v (tap-hold $tap-time $hold-time v lsft)
+  n (tap-hold $tap-time $hold-time n rsft)
+  m (tap-hold $tap-time $hold-time m rctl)
+  , (tap-hold $tap-time $hold-time , ralt)
+  . (tap-hold $tap-time $hold-time . rmet)
+)
+
+(deflayer homerowmods
+  @z @x @c @v @n @m @, @.
+)

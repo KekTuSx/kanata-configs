@@ -1,0 +1,34 @@
+(defcfg
+  process-unmapped-keys no
+)
+
+(defsrc
+  tab     u i o p
+          h j k l
+          n m , .
+)
+
+(defvar
+  tap-timeout 250 ;; after this elapses -> modifier
+  tt $tap-timeout
+)
+
+(defalias
+  modtab (tap-hold-press $tt $tt tab (layer-while-held special))
+  vdLeft (macro C-M-left)
+  vdRight (macro C-M-right)
+  vdMoveLeft (macro C-S-M-left )
+  vdMoveRight (macro C-S-M-right )
+)
+
+(deflayer default
+  @modtab _ _ _ _
+          _ _ _ _
+          _ _ _ _
+)
+
+(deflayer special
+  _  @vdLeft  @vdMoveLeft  @vdMoveRight  @vdRight
+     left     down      up         right
+     _        _         _          _
+)

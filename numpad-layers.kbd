@@ -1,0 +1,183 @@
+(defcfg
+  process-unmapped-keys no
+)
+
+(defsrc
+  NumLock  
+  Numpad7  Numpad8  Numpad9
+  Numpad4  Numpad5  Numpad6
+  Numpad1  Numpad2  Numpad3
+  Numpad0           NumpadDecimal
+
+  tab     u i o p
+          h j k l
+          n m , .
+  ;; _       _ _ _ _
+  ;;         _ _ _ _
+  ;;         _ _ _ _
+)
+
+;; Full Layout
+;; NumLock  NumpadDivide  NumpadMultiply  Backspace
+;; Numpad7  Numpad8       Numpad9         NumpadSubtract
+;; Numpad4  Numpad5       Numpad6         NumpadAdd
+;; Numpad1  Numpad2       Numpad3         NumpadEnter
+;; Numpad0                NumpadDecimal   
+
+(defvar
+  tap-timeout 250 ;; after this elapses -> modifier
+  tt $tap-timeout
+)
+
+;; Output chords are used
+;; XX is no-op
+(defalias
+  dec   (tap-dance $tt
+          (
+            C-F11               ;; XX
+            C-A-F11             ;; Disconnect Discord
+          ) 
+        )
+  zero  (tap-dance $tt
+          (
+            C-F10               ;; Mute Discord
+            C-A-F10             ;; Deafen Discord
+          ) 
+        )
+  one   (tap-dance $tt (
+            MediaPlayPause      ;; Play/Pause
+            C-A-F1              ;; Open EarTrumpet
+          )
+        ) 
+  two   (tap-dance $tt
+          (
+            C-F2                ;; Toggle Lossless Scaling
+            C-A-F2              ;; XX
+          )
+        )
+  three (tap-dance $tt
+          (
+            (macro C-F3 100 F12);; Screenshot NVIDIA and Steam
+            C-A-F3              ;; Open Nvidia Screenshot folder
+          )
+        )
+  four  (tap-dance $tt
+          (
+            C-F4                ;; Toggle RTTS FPS Counter
+            C-A-F4              ;; Toggle Nvidia Overlay
+            (macro C-A-Escape)  ;; Task Manager
+          )
+        )
+  five  (tap-dance $tt
+          (
+            C-F5                ;; Open Steam overlay
+            C-A-F5              ;; Open NVIDIA overlay
+          )
+        )
+  six   (tap-dance $tt
+          (
+            C-F6                ;; Save Instant Replay
+            C-A-F6              ;; Toggle Instant Replay
+          )
+        ) 
+  seven (tap-dance $tt
+          (
+            C-F7                ;; Toggle Night Mode
+            C-A-F7              ;; Toggle Autohotkey Keybinds
+          )
+        )
+  eight (tap-dance $tt
+          (
+            C-F8                ;; XX
+            C-A-F8              ;; XX
+          )
+        )
+  nine  (tap-dance $tt
+          (
+            C-F9                ;; Togle Nvidia recording
+            C-A-F9              ;; XX
+          )
+        )
+
+  aH (macro C-S-u) ;; Anki Hide answer
+  aU (macro C-z)   ;; Anki Undo answer
+  aB (macro C-b)   ;; Anki Bold
+  modtab (tap-hold-press $tt $tt tab (layer-while-held special))
+  vdLeft (macro C-M-left)
+  vdRight (macro C-M-right)
+  vdMoveLeft (macro C-S-M-left )
+  vdMoveRight (macro C-S-M-right )
+
+  ll ( multi (layer-switch layers) NumLock )
+  lm ( multi (layer-switch macros) NumLock )
+  ln ( multi (layer-switch numbers) NumLock )
+  lf ( multi (layer-switch anki) NumLock )
+)
+
+(deflayer layers ;; Anki
+  XX
+  XX  XX  XX
+  XX  XX  XX
+  @lm  @ln  @lf
+  XX    XX
+
+  @modtab _ _ _ _
+          _ _ _ _
+          _ _ _ _
+)
+
+(deflayer macros
+  @ll
+  @seven  @eight  @nine
+  @four   @five   @six
+  @one    @two    @three
+  @zero           @dec
+
+  @modtab _ _ _ _
+          _ _ _ _
+          _ _ _ _
+)
+
+(deflayer numbers ;; Anki
+  @ll
+  _  _  _
+  _  _  _
+  _  _  _
+  _     _
+  
+  @modtab _ _ _ _
+          _ _ _ _
+          _ _ _ _
+)
+
+(deflayer anki
+  @ll
+  XX  XX  XX
+  XX  e  @aB
+  Numpad1   Numpad2   @aH
+  @aU     XX
+
+  @modtab _ _ _ _
+          _ _ _ _
+          _ _ _ _
+)
+
+(deflayer special
+  _
+  _ _ _
+  _ _ _
+  _ _ _
+  _   _
+
+  _  @vdLeft  @vdMoveLeft  @vdMoveRight  @vdRight
+     left     down      up         right
+     _        _         _          _
+)
+
+;; (deflayer numbers
+;;   @la
+;;   Numpad7  Numpad8  Numpad9
+;;   Numpad4  Numpad5  Numpad6
+;;   Numpad1  Numpad2  Numpad3
+;;   Numpad0           NumpadDecimal
+;; )
