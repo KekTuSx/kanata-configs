@@ -1,0 +1,36 @@
+NUMPAD MACROS LAYER MAP (from numpad.kbd)
+Legend: XX = no-op
+
++-------------------------------+
+| NumLock                       |
+| Tap: Switch to numbers layer  |
+|      and send NumLock         |
++-------------------------------+
+
++-------------------------------+  +-------------------------------+  +-------------------------------+
+| Numpad7                       |  | Numpad8                       |  | Numpad9                       |
+| 1-tap: Open Steam overlay     |  | 1-tap: XX                     |  | 1-tap: XX                     |
+|                               |  |                               |  |                               |
+| 2-tap: Open NVIDIA overlay    |  | 2-tap: XX                     |  | 2-tap: XX                     |
++-------------------------------+  +-------------------------------+  +-------------------------------+
+
++-------------------------------+  +-------------------------------+  +-------------------------------+  +-------------------------------+
+| Numpad4                       |  | Numpad5                       |  | Numpad6                       |  | NumpadSubtract                |
+| 1-tap: Toggle Shadowplay      |  | 1-tap: Save Instant Replay    |  | 1-tap: Screenshot NVIDIA      |  | Tap: Ctrl+NumpadSubtract      |
+|        recording              |  |                               |  |        and Steam              |  |      (Zoom out)               |
+| 2-tap: XX                     |  | 2-tap: Toggle Instant Replay  |  | 2-tap: XX                     |  |                               |
++-------------------------------+  +-------------------------------+  +-------------------------------+  +-------------------------------+
+
++-------------------------------+  +-------------------------------+  +-------------------------------+  +-------------------------------+
+| Numpad1                       |  | Numpad2                       |  | Numpad3                       |  | NumpadAdd                     |
+| 1-tap: Load RTSS Overlay 1    |  | 1-tap: Toggle RTTS Overlay    |  | 1-tap: Toggle Lossless        |  | Tap: Ctrl+NumpadAdd           |
+|                               |  |                               |  |        Scaling                |  |      (Zoom in)                |
+| 2-tap: Load RTSS Overlay 2    |  | 2-tap: XX                     |  | 2-tap: XX                     |  |                               |
++-------------------------------+  +-------------------------------+  +-------------------------------+  +-------------------------------+
+
++---------------------------------------------------------------+  +-------------------------------+
+| Numpad0                                                       |  | NumpadDecimal                 |
+| 1-tap: Mute Discord                                           |  | 1-tap: XX                     |
+|                                                               |  |                               |
+| 2-tap: Deafen Discord                                          |  | 2-tap: Disconnect Discord     |
++---------------------------------------------------------------+  +-------------------------------+

@@ -58,19 +58,19 @@
         )
   four  (tap-dance $tt
           (
-            C-A-F4                    ;; Toggle Shadowplay recording
-            C-A-S-F4                  ;; XX
+            C-A-F4                    ;; Toggle NVIDIA Recording
+            C-A-S-F4                  ;; Toggle NVIDIA Instant Replay
           )
         )
   five  (tap-dance $tt
           (
             C-A-F5                    ;; Save Instant Replay
-            C-A-S-F5                  ;; Toggle Instant Replay
+            C-A-S-F5                  ;; XX
           )
         )
   six   (tap-dance $tt
           (
-            (macro C-A-F6 F12)        ;; Screenshot NVIDIA and Steam
+            (macro C-A-F6 50 F12)        ;; Screenshot NVIDIA and Steam (50ms gap)
             C-A-S-F6                  ;; XX
           )
         ) 
